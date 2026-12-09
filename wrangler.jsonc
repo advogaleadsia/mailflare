@@ -2,6 +2,11 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "mailflare",
 	"main": "./worker.ts",
+	"vars": {
+		"B2_BUCKET": "mailflare-agent",
+		"B2_ENDPOINT": "s3.us-west-004.backblazeb2.com",
+		"GITHUB_UPDATE_REPO": "advogaleadsia/mailflare"
+	},
 	"compatibility_date": "2026-05-20",
 	"keep_vars": true,
 	"compatibility_flags": [
@@ -86,13 +91,8 @@
 		{
 			"binding": "DB",
 			"database_name": "mailflare",
+			"database_id": "cb9c7abd-9516-446f-b85a-011362025d58",
 			"migrations_dir": "drizzle/migrations",
-		},
-	],
-	"r2_buckets": [
-		{
-			"binding": "BUCKET",
-			"bucket_name": "mailflare-raw",
 		},
 	],
 	"queues": {
